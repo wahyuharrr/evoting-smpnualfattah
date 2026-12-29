@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { initializeApp } from 'firebase/app';
+import { getAnalytics } from "firebase/analytics";
 import {
   getFirestore,
   collection,
@@ -35,16 +36,17 @@ import {
 // --- 1. Firebase Initialization ---
 // Menggunakan konfigurasi Firebase milik pengguna
 const firebaseConfig = {
-  apiKey: 'AIzaSyBJ4hJwAarGKPhnooZa4Jxw9JDVOsuZRFI',
-  authDomain: 'evoting-smpnualfattah.firebaseapp.com',
-  projectId: 'evoting-smpnualfattah',
-  storageBucket: 'evoting-smpnualfattah.firebasestorage.app',
-  messagingSenderId: '488695687383',
-  appId: '1:488695687383:web:8fad2ab21da5dc192ea892',
-  measurementId: 'G-F80LDNETDP',
+  apiKey: "AIzaSyBJ4hJwAarGKPhnooZa4Jxw9JDVOsuZRFI",
+  authDomain: "evoting-smpnualfattah.firebaseapp.com",
+  projectId: "evoting-smpnualfattah",
+  storageBucket: "evoting-smpnualfattah.firebasestorage.app",
+  messagingSenderId: "488695687383",
+  appId: "1:488695687383:web:c058699d338d05f32ea892",
+  measurementId: "G-95WZSQTYSY"
 };
 
 const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 const db = getFirestore(app);
 
 // --- Reusable UI Components ---
